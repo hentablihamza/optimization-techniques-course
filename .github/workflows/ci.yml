@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  execute-notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Execute all notebooks (offline)
+        run: |
+          shopt -s nullglob
+          nbs=(notebooks/*.ipynb)
+          echo "Found ${#nbs[@]} notebook(s)"
+          for nb in "${nbs[@]}"; do
+            echo "::group::$nb"
+            jupyter nbconvert --to notebook --execute --inplace \
+              --ExecutePreprocessor.timeout=900 "$nb"
+            echo "::endgroup::"
+          done
+
+      - name: Confirm notebooks produced output
+        run: |
+          python - <<'PY'
+          import glob, nbformat, sys
+          files = sorted(glob.glob("notebooks/*.ipynb"))
+          bad = [f for f in files
+                 if not any(c.cell_type == "code" and c.get("outputs")
+                            for c in nbformat.read(f, 4).cells)]
+          if bad:
+              print("No outputs in:", bad); sys.exit(1)
+          print(f"All {len(files)} notebook(s) executed with outputs.")
+          PY
