@@ -1,0 +1,14 @@
+# Optimization techniques course - dependencies for local and CI use.
+# On Google Colab the first cell of each notebook installs anything missing.
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pillow>=10.0
+pandas>=2.0
+scikit-learn>=1.3
+rdkit>=2023.9
+ipywidgets>=8.0
+jupyter>=1.0
+nbconvert>=7.0
+nbformat>=5
+ipykernel
