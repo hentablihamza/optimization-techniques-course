@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+title: "Optimization Techniques: Metaheuristics from Scratch, with Chemistry Examples"
+message: "If you use these materials, please cite them using the metadata below."
+type: software
+authors:
+  - family-names: Hentabli
+    given-names: Hamza
+    orcid: "https://orcid.org/0000-0002-9530-2815"
+repository-code: "https://github.com/hentablihamza/optimization-techniques-course"
+url: "https://github.com/hentablihamza/optimization-techniques-course"
+abstract: >
+  A short, animated, beginner-friendly course in optimization techniques in 15
+  notebooks, with every algorithm written from scratch in NumPy: random search
+  and hill climbing, simulated annealing, genetic algorithms, differential
+  evolution, particle swarm, ant colony, tabu search, CMA-ES, grey wolf and
+  firefly, Bayesian optimization, a fair benchmark comparison, and NSGA-II,
+  followed by two chemistry notebooks (Lennard-Jones clusters and torsion
+  angles, and genetic optimization of molecular properties with RDKit).
+keywords:
+  - optimization
+  - metaheuristics
+  - genetic algorithm
+  - differential evolution
+  - particle swarm optimization
+  - simulated annealing
+  - CMA-ES
+  - NSGA-II
+  - computational chemistry
+  - tutorial
+date-released: "2026-12-04"
